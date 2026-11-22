@@ -11,7 +11,7 @@
     "href": "index.html#how-the-five-tabs-connect",
     "title": "NFL Player Injuries, Turf Biomechanics & U.S. Census Analysis (2000–2026)",
     "section": "How the Five Tabs Connect",
-    "text": "How the Five Tabs Connect\nThis project brings together four complementary datasets across five interactive tabs to examine NFL injuries from league-wide history down to single-play biomechanics:\n\nHome & League Trends (this tab): 27 seasons of NFL weekly injury volume, missed Sunday games, and position-group vulnerability (nflverse, 2000–2026).\nConcussion Story: How sideline medical governance turned concussions from a playable bruise (33.6% Out pre-2013) into a strict return-to-play gate (&gt;71% Out since 2022).\nTurf & Biomechanics: Comparing Natural Grass vs. Synthetic Turf injury severity (DM_M1–DM_M42) alongside athlete ground-reaction force and fatigue telemetry.\n3D Injury Replay: Interactive Three.js 3D collision & tackle replay paired with live player biometric gauges.\nCensus Map & Data: Interactive leaflet stadium map linking each NFL team’s injury burden to U.S. Census (tidycensus) state demographics, plus full searchable tables."
+    "text": "How the Five Tabs Connect\nThis project brings together four complementary datasets across five interactive tabs to examine NFL injuries from league-wide history down to single-play biomechanics:\n\nHome & League Trends (this tab): 27 seasons of NFL weekly injury volume, position-group vulnerability, and an interactive U.S. Census stadium map (nflverse + tidycensus, 2000–2026).\nConcussion Story: How sideline medical governance turned concussions from a playable bruise (33.6% Out pre-2013) into a strict return-to-play gate (&gt;71% Out since 2022).\nTurf & Biomechanics: Comparing Natural Grass vs. Synthetic Turf injury severity (DM_M1–DM_M42) alongside athlete ground-reaction force and fatigue telemetry.\n3D Injury Replay: Interactive Three.js 3D collision & tackle replay paired with live player biometric gauges.\nAbout: Project background, author & course details, data sources, methodology, and searchable tables for every dataset."
   },
   {
     "objectID": "index.html#seasons-of-nfl-injuries-ruled-out-trends-20002026",
@@ -33,6 +33,13 @@
     "title": "NFL Player Injuries, Turf Biomechanics & U.S. Census Analysis (2000–2026)",
     "section": "Which NFL Positions Miss the Most Games—and Why?",
     "text": "Which NFL Positions Miss the Most Games—and Why?\nHigh-speed perimeter positions (Wide Receivers and Cornerbacks) suffer heavy hamstring and ankle tolls, while trench and collision roles (Linebackers, Running Backs, and Offensive Tackles) accumulate knee, shoulder, and concussion absences."
+  },
+  {
+    "objectID": "index.html#nfl-franchise-injury-load-u.s.-census-state-demographics-map",
+    "href": "index.html#nfl-franchise-injury-load-u.s.-census-state-demographics-map",
+    "title": "NFL Player Injuries, Turf Biomechanics & U.S. Census Analysis (2000–2026)",
+    "section": "NFL Franchise Injury Load & U.S. Census State Demographics Map",
+    "text": "NFL Franchise Injury Load & U.S. Census State Demographics Map\nClick any NFL stadium marker to compare that franchise’s cumulative injury burden (2009–2026 weekly listings and players ruled Out) with its home state’s U.S. Census Bureau (ACS) population, median household income, and median age."
   },
   {
     "objectID": "story.html",
@@ -58,37 +65,37 @@
   {
     "objectID": "about.html",
     "href": "about.html",
-    "title": "U.S. Census Geography, NFL Stadium Map & Data Explorer",
+    "title": "About",
     "section": "",
-    "text": "Click or hover on any NFL stadium marker below to compare that franchise’s cumulative injury burden (2009–2026 weekly reports and players ruled Out) alongside its home state’s U.S. Census Bureau (ACS) population, median household income, and median age."
+    "text": "NFL Injuries & Biomechanics (2000–2026) investigates why NFL players miss games—and how league rules, playing surfaces, athlete fatigue, and franchise environments shape injury outcomes across 27 seasons. Rather than looking at injury counts in isolation, this site connects four distinct layers of data across its tabs:\n\nHome & League Trends: Macro-level NFL injury volume across 2000–2026, position-group vulnerability, and an interactive U.S. Census stadium map across all 32 franchises.\nConcussion Story: The Sideline Shift—showing how independent sideline neurologists, booth spotters, and mandatory ataxia rules transformed concussions from a ~34% “Out” listing before 2013 into a &gt;71% medical gate since 2022.\nTurf & Biomechanics: Play-level lower-extremity injury severity (DM_M1–DM_M42) on Natural Grass vs. Synthetic Turf paired with wearable athlete force, flexion, recovery, and fatigue telemetry.\n3D Injury Replay: An interactive Three.js 3D collision & tackle replay laboratory linked to player injury profiles and biometric gauges."
   },
   {
-    "objectID": "about.html#interactive-nfl-franchise-injury-u.s.-census-map",
-    "href": "about.html#interactive-nfl-franchise-injury-u.s.-census-map",
-    "title": "U.S. Census Geography, NFL Stadium Map & Data Explorer",
+    "objectID": "about.html#about-this-project",
+    "href": "about.html#about-this-project",
+    "title": "About",
     "section": "",
-    "text": "Click or hover on any NFL stadium marker below to compare that franchise’s cumulative injury burden (2009–2026 weekly reports and players ruled Out) alongside its home state’s U.S. Census Bureau (ACS) population, median household income, and median age."
+    "text": "NFL Injuries & Biomechanics (2000–2026) investigates why NFL players miss games—and how league rules, playing surfaces, athlete fatigue, and franchise environments shape injury outcomes across 27 seasons. Rather than looking at injury counts in isolation, this site connects four distinct layers of data across its tabs:\n\nHome & League Trends: Macro-level NFL injury volume across 2000–2026, position-group vulnerability, and an interactive U.S. Census stadium map across all 32 franchises.\nConcussion Story: The Sideline Shift—showing how independent sideline neurologists, booth spotters, and mandatory ataxia rules transformed concussions from a ~34% “Out” listing before 2013 into a &gt;71% medical gate since 2022.\nTurf & Biomechanics: Play-level lower-extremity injury severity (DM_M1–DM_M42) on Natural Grass vs. Synthetic Turf paired with wearable athlete force, flexion, recovery, and fatigue telemetry.\n3D Injury Replay: An interactive Three.js 3D collision & tackle replay laboratory linked to player injury profiles and biometric gauges."
   },
   {
-    "objectID": "about.html#franchise-injury-volume-vs.-state-demographics-stadium-environment",
-    "href": "about.html#franchise-injury-volume-vs.-state-demographics-stadium-environment",
-    "title": "U.S. Census Geography, NFL Stadium Map & Data Explorer",
-    "section": "Franchise Injury Volume vs. State Demographics & Stadium Environment",
-    "text": "Franchise Injury Volume vs. State Demographics & Stadium Environment\nDoes playing in an outdoor cold-weather or high-humidity market—or in a larger, wealthier U.S. Census state—correlate with injury absences? Plotting all 32 franchises across state median household income and stadium roof environment highlights wide team-to-team medical variation regardless of market size."
-  },
-  {
-    "objectID": "about.html#interactive-multi-dataset-explorer",
-    "href": "about.html#interactive-multi-dataset-explorer",
-    "title": "U.S. Census Geography, NFL Stadium Map & Data Explorer",
-    "section": "Interactive Multi-Dataset Explorer",
-    "text": "Interactive Multi-Dataset Explorer\nUse the tabs below to search, filter, and sort records from every dataset used across this website:\n\nSeason Summary (2000–2026)NFL Weekly Injury SampleTurf Injury Study (InjuryRecord.csv)Multimodal Athlete TelemetryU.S. Census State Demographics (tidycensus)"
+    "objectID": "about.html#about-the-author",
+    "href": "about.html#about-the-author",
+    "title": "About",
+    "section": "About the Author",
+    "text": "About the Author\n\nAuthor: Grady Woodard (@GWoodard28)\nGitHub Repository: GWoodard28/NFL-Injuries\nCourse Context: Created using R, the tidyverse, plotly, leaflet, tidycensus, and Quarto as part of Kane’s Free Data Science Course (Preceptor’s Primer for Bayesian Data Science)."
   },
   {
     "objectID": "about.html#data-sources-methodology",
     "href": "about.html#data-sources-methodology",
-    "title": "U.S. Census Geography, NFL Stadium Map & Data Explorer",
+    "title": "About",
     "section": "Data Sources & Methodology",
-    "text": "Data Sources & Methodology\n\nNFL Weekly Injury Reports (2000–2026): Historical seasonal injury totals (133,655+ player-week listings) and nflverse/nflverse-data weekly official injury releases covering player names, franchises, positions, primary injuries, and game statuses.\nNFL Playing Surface Analytics (InjuryRecord.csv): 105 lower-extremity NFL injury records comparing Natural vs. Synthetic turf surfaces and missed-day severity tiers (DM_M1, DM_M7, DM_M28, DM_M42).\nMultimodal Sports Injury Telemetry: 300 athlete sensor profiles recording heart rate, peak ground reaction force (Newtons), joint flexion angle, fatigue index, recovery score, and hydration percentage.\nU.S. Census Bureau American Community Survey (tidycensus): State-level population (B01003_001), median household income (B19013_001), and median age (B01002_001) retrieved via the Census API for each NFL team’s home state."
+    "text": "Data Sources & Methodology\n\nNFL Weekly Injury Reports (2000–2026): Official weekly injury designations and seasonal summaries (nflverse/nflverse-data, covering 94,233 weekly player records from 2009–2026 and 133,655+ cumulative player-week records back to 2000), tracking player names, teams, positions, primary injuries, and Sunday game statuses (Out, Doubtful, Questionable, Probable).\nNFL Playing Surface Analytics (InjuryRecord.csv): 105 tracked lower-extremity NFL injuries comparing Natural Grass vs. Synthetic Turf across missed-day severity thresholds (DM_M1, DM_M7, DM_M28, DM_M42).\nMultimodal Sports Injury Telemetry: 300 athlete biometric and biomechanical sensor observations measuring heart rate (bpm), peak ground reaction force (Newtons), joint flexion angle (°), fatigue index, recovery score (%), and hydration (%).\nU.S. Census Bureau American Community Survey (tidycensus): State-level population (B01003_001), median household income (B19013_001), and median age (B01002_001) matched to each NFL franchise’s home state."
+  },
+  {
+    "objectID": "about.html#summary-counts-full-data-explorer",
+    "href": "about.html#summary-counts-full-data-explorer",
+    "title": "About",
+    "section": "Summary Counts & Full Data Explorer",
+    "text": "Summary Counts & Full Data Explorer\nUse the interactive tables below to search, filter, and inspect all datasets behind the visualizations on this site:\n\nSeason Summary (2000–2026)NFL Weekly Injury SampleTurf Injury Study (InjuryRecord.csv)Multimodal Athlete TelemetryU.S. Census State Demographics (tidycensus)"
   },
   {
     "objectID": "turf.html",
