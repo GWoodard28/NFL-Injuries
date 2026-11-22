@@ -1,33 +1,5 @@
 [
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About & Full Data Explorer",
-    "section": "",
-    "text": "NFL Weekly Injury Reports (2010–2026): 88,730 weekly injury records from nflverse/nflverse-data, covering player names, teams, positions, primary injuries, and game statuses across 17 seasons.\nNFL Playing Surface Analytics (elijah24/nfl-injuries): 105 detailed lower-extremity injury records (InjuryRecord.csv) and 267,005 play records (PlayList.csv) comparing Natural vs. Synthetic turf surfaces and injury severity (DM_M1 through DM_M42).\nMultimodal Sports Injury Telemetry (anjalibhegam/multimodal-sports-injury-dataset): Biometric and biomechanical sensor readings including heart rate, ground reaction force (GRF), joint flexion angles, fatigue index, recovery score, and hydration level.\nU.S. Census Bureau American Community Survey (tidycensus): Live state-level population, median household income, and median age fetched via the Census API for each NFL team’s home state."
-  },
-  {
-    "objectID": "about.html#data-sources",
-    "href": "about.html#data-sources",
-    "title": "About & Full Data Explorer",
-    "section": "",
-    "text": "NFL Weekly Injury Reports (2010–2026): 88,730 weekly injury records from nflverse/nflverse-data, covering player names, teams, positions, primary injuries, and game statuses across 17 seasons.\nNFL Playing Surface Analytics (elijah24/nfl-injuries): 105 detailed lower-extremity injury records (InjuryRecord.csv) and 267,005 play records (PlayList.csv) comparing Natural vs. Synthetic turf surfaces and injury severity (DM_M1 through DM_M42).\nMultimodal Sports Injury Telemetry (anjalibhegam/multimodal-sports-injury-dataset): Biometric and biomechanical sensor readings including heart rate, ground reaction force (GRF), joint flexion angles, fatigue index, recovery score, and hydration level.\nU.S. Census Bureau American Community Survey (tidycensus): Live state-level population, median household income, and median age fetched via the Census API for each NFL team’s home state."
-  },
-  {
-    "objectID": "about.html#summary-counts-by-season-20102026",
-    "href": "about.html#summary-counts-by-season-20102026",
-    "title": "About & Full Data Explorer",
-    "section": "Summary Counts by Season (2010–2026)",
-    "text": "Summary Counts by Season (2010–2026)"
-  },
-  {
-    "objectID": "story.html",
-    "href": "story.html",
-    "title": "The Sideline Shift: When Concussions Stopped Being Playable",
-    "section": "",
-    "text": "While exploring the weekly NFL injury scatterplots on the Home tab, one pattern stands out sharply from every orthopedic injury in the dataset: a concussion listing today means something fundamentally different than it did twenty years ago. Using the same nflverse official weekly injury reports spanning full seasons from 2000 through 2025 (133,655 player-week records), the static chart below tracks the share of weekly injury-report appearances in which the player was officially ruled Out for that week’s game, comparing concussions against the four highest-volume physical injuries (knee, ankle, hamstring, and shoulder).\n\n\n\n\n\n\n\n\n\nFrom 2000 through 2012, only 33.6% of weekly concussion listings resulted in a player sitting out that week’s game (597 of 1,776 appearances)—meaning roughly two out of every three players who landed on the report with a concussion still suited up on Sunday. Beginning in 2013, the NFL overhauled sideline oversight: introducing unaffiliated neurotrauma consultants on every sideline (2013), granting certified athletic trainer spotters in the stadium booth authority to call medical timeouts (2015), eliminating the “Probable” report designation while tightening return-to-play checkpoints (2016), and adding mandatory “no-go” ataxia criteria following high-profile prime-time head injuries (2022). Across the modern protocol era (2015–2025), 64.4% of concussion listings ended with the player ruled Out, peaking at 80.8% in 2019 and holding above 71% every season since 2022.\nComparing concussions against knee, ankle, hamstring, and shoulder injuries isolates medical policy from reporting mechanics. When the league retired the “Probable” tag in 2016, baseline Out rates rose modestly for orthopedic injuries too (from ~17% to ~35%), simply because minor bruises were no longer padded onto the denominator. Yet concussions vaulted nearly 30 percentage points above those structural joint and soft-tissue injuries. While helmet engineering, Guardian Caps, and playing-surface research aim to reduce biomechanical forces at the moment of impact, the clearest transformation in a quarter-century of NFL injury records came from governance after the whistle—turning a head injury from something players routinely taped over into an enforceable five-step medical gate.\n\n\n\n\n\nflowchart LR\n    A[\"Impact Detected\\n(Booth ATC Spotter / Sideline)\"] --&gt; B[\"Sideline Maddocks &\\nVideo Review\"]\n    B --&gt; C[\"Locker Room SCAT-6\\n(Team MD + Unaffiliated Neuro)\"]\n    C --&gt; D[\"Mandatory 5-Phase\\nReturn-to-Participation Gate\"]\n    D --&gt; E[\"71%–81% Ruled 'Out'\\nfor Next Game (2022–2025)\"]"
-  },
-  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "NFL Player Injuries, Turf Biomechanics & U.S. Census Analysis (2000–2026)",
@@ -35,38 +7,115 @@
     "text": "Launch 3D Interactive Tackle & Injury Replay →"
   },
   {
-    "objectID": "index.html#project-overview",
-    "href": "index.html#project-overview",
+    "objectID": "index.html#how-the-five-tabs-connect",
+    "href": "index.html#how-the-five-tabs-connect",
     "title": "NFL Player Injuries, Turf Biomechanics & U.S. Census Analysis (2000–2026)",
-    "section": "Project Overview",
-    "text": "Project Overview\nThis project combines 133,655 NFL injury records from 2000 through 2026 (nflverse-data and the NFL Playing Surface Analytics study) with multimodal athlete sensor telemetry and live annual U.S. Census Bureau (ACS) state demographics via tidycensus."
+    "section": "How the Five Tabs Connect",
+    "text": "How the Five Tabs Connect\nThis project brings together four complementary datasets across five interactive tabs to examine NFL injuries from league-wide history down to single-play biomechanics:\n\nHome & League Trends (this tab): 27 seasons of NFL weekly injury volume, missed Sunday games, and position-group vulnerability (nflverse, 2000–2026).\nConcussion Story: How sideline medical governance turned concussions from a playable bruise (33.6% Out pre-2013) into a strict return-to-play gate (&gt;71% Out since 2022).\nTurf & Biomechanics: Comparing Natural Grass vs. Synthetic Turf injury severity (DM_M1–DM_M42) alongside athlete ground-reaction force and fatigue telemetry.\n3D Injury Replay: Interactive Three.js 3D collision & tackle replay paired with live player biometric gauges.\nCensus Map & Data: Interactive leaflet stadium map linking each NFL team’s injury burden to U.S. Census (tidycensus) state demographics, plus full searchable tables."
   },
   {
-    "objectID": "index.html#nfl-weekly-games-missed-by-injury-type-across-seasons",
-    "href": "index.html#nfl-weekly-games-missed-by-injury-type-across-seasons",
+    "objectID": "index.html#seasons-of-nfl-injuries-ruled-out-trends-20002026",
+    "href": "index.html#seasons-of-nfl-injuries-ruled-out-trends-20002026",
     "title": "NFL Player Injuries, Turf Biomechanics & U.S. Census Analysis (2000–2026)",
-    "section": "NFL Weekly Games Missed by Injury Type Across Seasons",
-    "text": "NFL Weekly Games Missed by Injury Type Across Seasons"
+    "section": "27 Seasons of NFL Injuries & Ruled-“Out” Trends (2000–2026)",
+    "text": "27 Seasons of NFL Injuries & Ruled-“Out” Trends (2000–2026)\nTracking key injury categories across 27 seasons reveals both structural league changes—such as the 2021 expansion to a 17-game regular season—and shifts in how teams manage soft-tissue, joint, and head injuries. (Note: 2026 reflects partial in-season reporting.)"
   },
   {
-    "objectID": "index.html#total-injury-reports-vs.-games-missed-that-week",
-    "href": "index.html#total-injury-reports-vs.-games-missed-that-week",
+    "objectID": "index.html#weekly-injury-report-volume-vs.-players-ruled-out-20092026",
+    "href": "index.html#weekly-injury-report-volume-vs.-players-ruled-out-20092026",
     "title": "NFL Player Injuries, Turf Biomechanics & U.S. Census Analysis (2000–2026)",
-    "section": "Total Injury Reports vs. Games Missed That Week",
-    "text": "Total Injury Reports vs. Games Missed That Week"
+    "section": "Weekly Injury Report Volume vs. Players Ruled Out (2009–2026)",
+    "text": "Weekly Injury Report Volume vs. Players Ruled Out (2009–2026)\nBefore 2016, teams routinely listed minor bumps under the “Probable” designation, creating high weekly report totals with relatively few players actually missing Sunday’s game. After the NFL eliminated “Probable” in 2016, weekly report counts tightened and tracked actual missed games much more closely."
   },
   {
-    "objectID": "index.html#athlete-biomechanics-fatigue-index-vs.-ground-reaction-force-scatterplot",
-    "href": "index.html#athlete-biomechanics-fatigue-index-vs.-ground-reaction-force-scatterplot",
+    "objectID": "index.html#which-nfl-positions-miss-the-most-gamesand-why",
+    "href": "index.html#which-nfl-positions-miss-the-most-gamesand-why",
     "title": "NFL Player Injuries, Turf Biomechanics & U.S. Census Analysis (2000–2026)",
-    "section": "Athlete Biomechanics: Fatigue Index vs. Ground Reaction Force Scatterplot",
-    "text": "Athlete Biomechanics: Fatigue Index vs. Ground Reaction Force Scatterplot"
+    "section": "Which NFL Positions Miss the Most Games—and Why?",
+    "text": "Which NFL Positions Miss the Most Games—and Why?\nHigh-speed perimeter positions (Wide Receivers and Cornerbacks) suffer heavy hamstring and ankle tolls, while trench and collision roles (Linebackers, Running Backs, and Offensive Tackles) accumulate knee, shoulder, and concussion absences."
   },
   {
-    "objectID": "index.html#interactive-data-tables",
-    "href": "index.html#interactive-data-tables",
-    "title": "NFL Player Injuries, Turf Biomechanics & U.S. Census Analysis (2000–2026)",
-    "section": "Interactive Data Tables",
-    "text": "Interactive Data Tables\n\nNFL Injury Reports (2000–2026)Turf Injury Study (InjuryRecord.csv)Multimodal Athlete TelemetryLive U.S. Census State Demographics (tidycensus)"
+    "objectID": "story.html",
+    "href": "story.html",
+    "title": "The Sideline Shift: When Concussions Stopped Being Playable",
+    "section": "",
+    "text": "While exploring the weekly NFL injury trends on the Home & League Trends tab, one pattern stands out sharply from every orthopedic injury in the dataset: a concussion listing today means something fundamentally different than it did fifteen to twenty years ago.\nUsing official nflverse weekly injury reports across full regular and postseason slates, the chart below tracks the share of weekly injury-report appearances in which the player was officially ruled Out for that week’s game, comparing Concussions against the four highest-volume structural and soft-tissue injuries (Knee, Ankle, Hamstring, and Shoulder)."
+  },
+  {
+    "objectID": "story.html#policy-governance-vs.-reporting-mechanics",
+    "href": "story.html#policy-governance-vs.-reporting-mechanics",
+    "title": "The Sideline Shift: When Concussions Stopped Being Playable",
+    "section": "Policy Governance vs. Reporting Mechanics",
+    "text": "Policy Governance vs. Reporting Mechanics\nBefore 2013, roughly two out of every three players who appeared on the weekly injury report with a concussion still suited up on Sunday (~34% Out rate). Beginning in 2013, the NFL overhauled sideline oversight in four distinct waves:\n\n2013 — Unaffiliated Neurotrauma Consultants (UNC): Independent neurologists stationed on every NFL sideline.\n2015 — Booth ATC Spotters: Certified athletic trainers in the stadium booth granted authority to call a medical timeout from above.\n2016 — Elimination of “Probable” & Stricter Return-to-Play Gates: Baseline Out rates rose modestly for orthopedic injuries too (~17% to ~30%) because minor bruises left the denominator, yet concussions vaulted roughly 35–45 percentage points higher than knee, ankle, hamstring, and shoulder listings.\n2022 — Mandatory “No-Go” Ataxia Criteria: Following prime-time head-injury scrutiny, any gross motor instability triggers automatic disqualification, keeping concussion Out rates above 71% every season since.\n\n\n\n\n\n\nflowchart LR\n    A[\"Impact Detected\\n(Booth ATC Spotter / Sideline)\"] --&gt; B[\"Sideline Maddocks &\\nVideo Review\"]\n    B --&gt; C[\"Locker Room SCAT-6\\n(Team MD + Unaffiliated Neuro)\"]\n    C --&gt; D[\"Mandatory 5-Phase\\nReturn-to-Participation Gate\"]\n    D --&gt; E[\"71%–81% Ruled 'Out'\\nfor Next Game (2022–2025)\"]"
+  },
+  {
+    "objectID": "story.html#concussions-by-position-who-enters-the-protocol-most-often",
+    "href": "story.html#concussions-by-position-who-enters-the-protocol-most-often",
+    "title": "The Sideline Shift: When Concussions Stopped Being Playable",
+    "section": "Concussions by Position: Who Enters the Protocol Most Often?",
+    "text": "Concussions by Position: Who Enters the Protocol Most Often?"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "U.S. Census Geography, NFL Stadium Map & Data Explorer",
+    "section": "",
+    "text": "Click or hover on any NFL stadium marker below to compare that franchise’s cumulative injury burden (2009–2026 weekly reports and players ruled Out) alongside its home state’s U.S. Census Bureau (ACS) population, median household income, and median age."
+  },
+  {
+    "objectID": "about.html#interactive-nfl-franchise-injury-u.s.-census-map",
+    "href": "about.html#interactive-nfl-franchise-injury-u.s.-census-map",
+    "title": "U.S. Census Geography, NFL Stadium Map & Data Explorer",
+    "section": "",
+    "text": "Click or hover on any NFL stadium marker below to compare that franchise’s cumulative injury burden (2009–2026 weekly reports and players ruled Out) alongside its home state’s U.S. Census Bureau (ACS) population, median household income, and median age."
+  },
+  {
+    "objectID": "about.html#franchise-injury-volume-vs.-state-demographics-stadium-environment",
+    "href": "about.html#franchise-injury-volume-vs.-state-demographics-stadium-environment",
+    "title": "U.S. Census Geography, NFL Stadium Map & Data Explorer",
+    "section": "Franchise Injury Volume vs. State Demographics & Stadium Environment",
+    "text": "Franchise Injury Volume vs. State Demographics & Stadium Environment\nDoes playing in an outdoor cold-weather or high-humidity market—or in a larger, wealthier U.S. Census state—correlate with injury absences? Plotting all 32 franchises across state median household income and stadium roof environment highlights wide team-to-team medical variation regardless of market size."
+  },
+  {
+    "objectID": "about.html#interactive-multi-dataset-explorer",
+    "href": "about.html#interactive-multi-dataset-explorer",
+    "title": "U.S. Census Geography, NFL Stadium Map & Data Explorer",
+    "section": "Interactive Multi-Dataset Explorer",
+    "text": "Interactive Multi-Dataset Explorer\nUse the tabs below to search, filter, and sort records from every dataset used across this website:\n\nSeason Summary (2000–2026)NFL Weekly Injury SampleTurf Injury Study (InjuryRecord.csv)Multimodal Athlete TelemetryU.S. Census State Demographics (tidycensus)"
+  },
+  {
+    "objectID": "about.html#data-sources-methodology",
+    "href": "about.html#data-sources-methodology",
+    "title": "U.S. Census Geography, NFL Stadium Map & Data Explorer",
+    "section": "Data Sources & Methodology",
+    "text": "Data Sources & Methodology\n\nNFL Weekly Injury Reports (2000–2026): Historical seasonal injury totals (133,655+ player-week listings) and nflverse/nflverse-data weekly official injury releases covering player names, franchises, positions, primary injuries, and game statuses.\nNFL Playing Surface Analytics (InjuryRecord.csv): 105 lower-extremity NFL injury records comparing Natural vs. Synthetic turf surfaces and missed-day severity tiers (DM_M1, DM_M7, DM_M28, DM_M42).\nMultimodal Sports Injury Telemetry: 300 athlete sensor profiles recording heart rate, peak ground reaction force (Newtons), joint flexion angle, fatigue index, recovery score, and hydration percentage.\nU.S. Census Bureau American Community Survey (tidycensus): State-level population (B01003_001), median household income (B19013_001), and median age (B01002_001) retrieved via the Census API for each NFL team’s home state."
+  },
+  {
+    "objectID": "turf.html",
+    "href": "turf.html",
+    "title": "Turf Surfaces & Athlete Biomechanics",
+    "section": "",
+    "text": "Policy rules on the Concussion Story tab explain what happens after a head impact, while the NFL Playing Surface Analytics dataset (InjuryRecord.csv, \\(n = 105\\) tracked lower-extremity injuries) and Multimodal Athlete Telemetry (\\(n = 300\\) sensor profiles) examine the physical forces at the moment cleats meet the ground."
+  },
+  {
+    "objectID": "turf.html#natural-grass-vs.-synthetic-turf-injury-severity-body-part",
+    "href": "turf.html#natural-grass-vs.-synthetic-turf-injury-severity-body-part",
+    "title": "Turf Surfaces & Athlete Biomechanics",
+    "section": "Natural Grass vs. Synthetic Turf: Injury Severity & Body Part",
+    "text": "Natural Grass vs. Synthetic Turf: Injury Severity & Body Part\nWhen an athlete plants and rotates, natural grass divots can shear away to release torque, whereas infill synthetic turf often locks the cleat in place—transferring rotational force upward into the ankle and knee. Below, we compare how long injured NFL players remained sidelined (DM_M1 through DM_M42 days missed) across surfaces.\n\n\n\n\n\n\n\nLower-Extremity Site Breakdown (BodyPart × Surface)"
+  },
+  {
+    "objectID": "turf.html#multimodal-athlete-telemetry-fatigue-index-vs.-ground-reaction-force",
+    "href": "turf.html#multimodal-athlete-telemetry-fatigue-index-vs.-ground-reaction-force",
+    "title": "Turf Surfaces & Athlete Biomechanics",
+    "section": "Multimodal Athlete Telemetry: Fatigue Index vs. Ground Reaction Force",
+    "text": "Multimodal Athlete Telemetry: Fatigue Index vs. Ground Reaction Force\nWearable sensor readings help explain why late-game cuts on high-friction turf are particularly dangerous: as an athlete’s Fatigue Index climbs and Recovery Score (%) drops, stabilizing muscles around the knee and ankle react more slowly to peak Ground Reaction Forces (N).\n\n\n\n\n\n\n\nJoint Flexion Angle & Hydration Across Monitored Sports"
+  },
+  {
+    "objectID": "analysis.html",
+    "href": "analysis.html",
+    "title": "3D Interactive NFL Injury Replay & Biometrics Lab",
+    "section": "",
+    "text": "Interactive Dataset Explorer (NFL 2010–2026 + Biometrics + U.S. Census)\n        Click any row to load that player's 3D tackle replay immediately\n      \n      \n        \n        ✕ Close\n      \n    \n    \n      \n\n\n\n\nSeason\nPlayer\nTeam / Pos\nInjury\nTurf\nStatus\nImpact GRF\nHeart Rate\nCensus State (Median Income)\n\n\n\n\n\n\n\n    \n  \n\n\n\n\n  \n    \n    Loading 3D Motion-Captured NFL Athletes...\n    Initializing skeletal rigs, stadium turf shadows & tackle physics\n  \n\n\n\n\n\n  \n  \n    \n      ← Home & Charts\n      📖 Story\n      📊 View Data Table\n      \n      \n        NFL Injury Replay (2010–2026), Biometrics & U.S. Census Dashboard\n        Motion-Captured 3D Skeletal Tackle Replay • 88,835 NFL Injury Records • Live U.S. Census ACS\n      \n    \n\n    \n      \n        2010–2026 Records\n        88,835\n      \n      \n        Synthetic Turf\n        55.0%\n      \n      \n        U.S. Median Income\n        $78,500\n      \n      \n        Mean Impact GRF\n        1,745 N\n      \n    \n  \n\n  \n  \n\n    \n    \n      \n        \n          \n          Athlete & Season\n        \n        Severe\n      \n\n      \n      \n        \n          Season (2010–2026)\n          \n            2026 Season\n            2025 Season\n            2024 Season\n            2023 Season\n            2022 Season\n            2021 Season\n            2020 Season\n            2019 Season\n            2018 Season\n            2017 Season\n            2016 Season\n            2015 Season\n            2014 Season\n            2013 Season\n            2012 Season\n            2011 Season\n            2010 Season\n            Turf Tracking Study\n          \n        \n        \n          Injured Region\n          \n            All Body Parts\n            Knee / Leg / Hip\n            Ankle / Foot / Achilles\n            Head / Shoulder / Upper\n          \n        \n      \n\n      \n      \n        Select NFL Player\n        \n      \n\n      \n      \n        \n          Team & Position\n          ARI • WR\n        \n        \n          Stadium Turf\n          Natural Turf\n        \n        \n          Primary Injury\n          Knee\n        \n        \n          Game Status\n          Out • Week 1\n        \n      \n\n      \n      \n        \n          U.S. Census Bureau (ACS)\n          Arizona\n        \n        \n          \n            Population\n            7.38M\n          \n          \n            Median Income\n            $79,964\n          \n          \n            Median Age\n            39.0 yrs\n          \n        \n      \n    \n\n    \n    \n      \n        \n          Multimodal Telemetry\n          Speed: 0.0 yd/s\n        \n\n        \n        \n          \n            Heart Rate\n            142 bpm\n          \n          \n            Ground Force\n            1860 N\n          \n          \n            Joint Flexion\n            126.5°\n          \n          \n            Joint Load Stress\n            38%\n          \n        \n\n        \n        \n          \n            \n              Fatigue Index\n              45.0 / 100\n            \n            \n              \n            \n          \n\n          \n            \n              Recovery Score\n              77.9%\n            \n            \n              \n            \n          \n\n          \n            \n              Hydration Level\n              76.5%\n            \n            \n              \n            \n          \n        \n      \n\n      \n      \n        \n          Camera & X-Ray\n          X-Ray: Off\n        \n        \n          Helmet / Upper\n          Knee Impact\n          Ankle / Cleat\n          Broadcast Cam\n        \n      \n    \n\n  \n\n  \n  \n    \n      \n        ▶ Pause Replay\n      \n      \n        ↺ Restart\n      \n      \n        0.45x Slow-Mo\n      \n    \n\n    \n      0.00s\n      \n      3.50s\n    \n\n    \n      Collision & Biomechanics Phase\n      Loading 3D Motion Capture..."
   }
 ]
