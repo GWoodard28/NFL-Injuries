@@ -180,7 +180,301 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><a href="./analysis.html" class="btn btn-primary btn-lg" role="button">Launch 3D Interactive Tackle &amp; Injury Replay →</a></p>
+<div class="hero-replay-grid" id="frontReplayHero">
+  <!-- LEFT: Live 2000-2026 All-Data & Tackle Collision Replay -->
+  <div class="replay-panel">
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.45rem;">
+        <div style="display:flex; align-items:center; gap:0.55rem;">
+          <span style="display:inline-flex; align-items:center; gap:0.35rem; background:rgba(244,63,94,0.16); border:1px solid rgba(251,113,133,0.45); border-radius:999px; padding:0.18rem 0.6rem; font-size:0.7rem; font-weight:800; letter-spacing:0.05em;" class="txt-rose">● LIVE REPLAY</span>
+          <span id="frSeasonTitle" style="font-size:1.15rem; font-weight:800;">2024 NFL Season</span>
+          <span id="frEraBadge" style="background:rgba(56,189,248,0.14); border:1px solid rgba(56,189,248,0.35); border-radius:999px; padding:0.15rem 0.55rem; font-size:0.7rem; font-weight:600;" class="txt-cyan">Mandatory Ataxia Gate Era</span>
+        </div>
+        <div style="display:flex; gap:0.4rem;">
+          <button type="button" id="frPlayBtn" class="replay-ctrl-btn">⏸ Pause</button>
+          <button type="button" id="frSpeedBtn" class="replay-ctrl-btn">1x</button>
+        </div>
+      </div>
+
+      <div class="replay-SubGrid">
+        <!-- Animated Stadium Tackle Preview Canvas + Player Spotlight -->
+        <div style="background:#060c18; border:1px solid #1e293b; border-radius:12px; padding:0.55rem; display:flex; flex-direction:column; justify-content:space-between;">
+          <div style="position:relative; width:100%; height:158px; border-radius:8px; overflow:hidden; background:#071510;">
+            <canvas id="frontTackleCanvas" width="340" height="158" style="width:100%; height:100%; display:block;"></canvas>
+            <div id="frSurfaceTag" style="position:absolute; top:6px; left:7px; background:rgba(2,6,23,0.82); border:1px solid rgba(148,163,184,0.3); border-radius:6px; padding:2px 6px; font-size:0.66rem; font-weight:700;" class="txt-emerald">Synthetic Turf</div>
+            <div id="frForceTag" style="position:absolute; top:6px; right:7px; background:rgba(2,6,23,0.85); border:1px solid rgba(56,189,248,0.45); border-radius:6px; padding:2px 6px; font-size:0.68rem; font-family:monospace; font-weight:700;" class="txt-cyan">GRF: 2,203 N</div>
+          </div>
+          <div style="margin-top:0.45rem; font-size:0.76rem; line-height:1.35;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong id="frPlayerName" style="font-size:0.82rem;">John Stephens (DAL • TE)</strong>
+              <span id="frPlayerStatus" class="txt-amber" style="font-weight:700; font-size:0.72rem;">Out • Week 1</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top:0.18rem;" class="txt-muted">
+              <span>Injury: <strong id="frPlayerPart" class="txt-rose">Hamstring</strong></span>
+              <span id="frCensusTag">Texas • $78,476 Med. Inc.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Synced Multi-Dataset League & Telemetry Metrics -->
+        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:0.5rem;">
+          <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:0.45rem;">
+            <div style="background:rgba(15,23,42,0.85); border:1px solid #1e293b; border-radius:9px; padding:0.42rem 0.55rem;">
+              <div style="font-size:0.66rem; text-transform:uppercase;" class="txt-muted">Weekly Reports</div>
+              <div id="frTotalReports" style="font-size:1.02rem; font-weight:800;">6,215</div>
+            </div>
+            <div style="background:rgba(15,23,42,0.85); border:1px solid #1e293b; border-radius:9px; padding:0.42rem 0.55rem;">
+              <div style="font-size:0.66rem; text-transform:uppercase;" class="txt-muted">Players Ruled Out</div>
+              <div id="frOutCount" style="font-size:1.02rem; font-weight:800;" class="txt-rose">1,116</div>
+            </div>
+            <div style="background:rgba(15,23,42,0.85); border:1px solid #1e293b; border-radius:9px; padding:0.42rem 0.55rem;">
+              <div style="font-size:0.66rem; text-transform:uppercase;" class="txt-muted">Concussion Out %</div>
+              <div id="frConcPct" style="font-size:1.02rem; font-weight:800;" class="txt-purple">72.1%</div>
+            </div>
+            <div style="background:rgba(15,23,42,0.85); border:1px solid #1e293b; border-radius:9px; padding:0.42rem 0.55rem;">
+              <div style="font-size:0.66rem; text-transform:uppercase;" class="txt-muted">Synthetic Turf Share</div>
+              <div id="frSynPct" style="font-size:1.02rem; font-weight:800;" class="txt-amber">54.5%</div>
+            </div>
+          </div>
+
+          <!-- Category Bars -->
+          <div style="background:rgba(15,23,42,0.7); border:1px solid #1e293b; border-radius:9px; padding:0.48rem 0.6rem; font-size:0.72rem;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
+              <span>Ankle / Foot</span><span id="frAnkleVal" class="txt-emerald" style="font-weight:700;">592</span>
+            </div>
+            <div style="height:5px; background:#1e293b; border-radius:4px; overflow:hidden; margin-bottom:5px;">
+              <div id="frAnkleBar" style="height:100%; width:52%; background:#34d399; transition:width 0.3s;"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
+              <span>Knee Injuries</span><span id="frKneeVal" class="txt-cyan" style="font-weight:700;">531</span>
+            </div>
+            <div style="height:5px; background:#1e293b; border-radius:4px; overflow:hidden; margin-bottom:5px;">
+              <div id="frKneeBar" style="height:100%; width:48%; background:#38bdf8; transition:width 0.3s;"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
+              <span>Concussion / Head</span><span id="frConcVal" class="txt-purple" style="font-weight:700;">159</span>
+            </div>
+            <div style="height:5px; background:#1e293b; border-radius:4px; overflow:hidden;">
+              <div id="frConcBar" style="height:100%; width:45%; background:#c084fc; transition:width 0.3s;"></div>
+            </div>
+          </div>
+
+          <!-- Sensor Telemetry Strip -->
+          <div style="display:flex; justify-content:space-between; font-size:0.71rem; background:rgba(2,6,23,0.55); border:1px solid #1e293b; border-radius:8px; padding:0.32rem 0.55rem;">
+            <span>HR: <strong id="frBioHr" class="txt-rose">86 bpm</strong></span>
+            <span>Fatigue: <strong id="frBioFatigue" class="txt-amber">38.0</strong></span>
+            <span>Recovery: <strong id="frBioRec" class="txt-emerald">93.1%</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Season Scrubber -->
+    <div style="display:flex; align-items:center; gap:0.6rem; padding-top:0.35rem; border-top:1px solid rgba(51,65,85,0.6);">
+      <span style="font-size:0.72rem; font-family:monospace;" class="txt-muted">2000</span>
+      <input id="frScrubber" type="range" min="0" max="26" value="24" style="flex:1; accent-color:#38bdf8; cursor:pointer;">
+      <span style="font-size:0.72rem; font-family:monospace;" class="txt-muted">2026</span>
+    </div>
+  </div>
+
+  <!-- RIGHT: High-Contrast Pop-Out 3D Simulator Card -->
+  <div class="sim-popout-card">
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+        <span style="background:rgba(52,211,153,0.18); border:1px solid rgba(52,211,153,0.6); border-radius:999px; padding:0.2rem 0.65rem; font-size:0.7rem; font-weight:800; letter-spacing:0.05em;" class="txt-emerald">⚡ 3D INTERACTIVE LAB</span>
+        <span style="font-size:0.72rem; font-family:monospace; font-weight:700;" class="txt-cyan">Three.js • 60 FPS</span>
+      </div>
+
+      <h3 style="margin:0 0 0.45rem 0; font-size:1.28rem; font-weight:800; line-height:1.22;">
+        3D Tackle &amp; Biometrics Simulator
+      </h3>
+      <p style="font-size:0.83rem; line-height:1.45; margin-bottom:0.8rem;" class="txt-muted">
+        Step onto the field in full 3D: rotate around motion-captured NFL collisions, toggle X-Ray skeletal stress, slow impacts to 0.45x, and explore <strong>133,760+</strong> injury, turf &amp; U.S. Census records.
+      </p>
+
+      <div style="display:flex; flex-wrap:wrap; gap:0.38rem; margin-bottom:0.95rem;">
+        <span style="background:rgba(15,23,42,0.85); border:1px solid rgba(56,189,248,0.35); border-radius:7px; padding:0.2rem 0.5rem; font-size:0.7rem; font-weight:600;" class="txt-cyan">🦴 X-Ray Joint Cam</span>
+        <span style="background:rgba(15,23,42,0.85); border:1px solid rgba(52,211,153,0.35); border-radius:7px; padding:0.2rem 0.5rem; font-size:0.7rem; font-weight:600;" class="txt-emerald">🏟️ Grass vs. Turf</span>
+        <span style="background:rgba(15,23,42,0.85); border:1px solid rgba(251,191,36,0.35); border-radius:7px; padding:0.2rem 0.5rem; font-size:0.7rem; font-weight:600;" class="txt-amber">⏱️ 0.45x Slow-Mo</span>
+      </div>
+    </div>
+
+    <div>
+      <a href="./analysis.html" class="sim-cta-btn" role="button">
+        <span>Launch Full 3D Simulator</span>
+        <span style="font-size:1.18rem;">→</span>
+      </a>
+      <a id="frDeepSimLink" href="./analysis.html?row_id=1344" class="sim-deep-btn">
+        🎯 Load <strong id="frDeepSimLabel" class="txt-emerald">John Stephens (2024)</strong> in 3D →
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const REPLAY_DATA = [{"season": 2000, "total": 4200, "unique": 1445, "knee": 761, "ankle": 855, "conc": 188, "out": 710, "conc_out_pct": 33.6, "syn_pct": 45.5, "avg_grf": 1604, "player": {"row_id": 49, "name": "Jason Hanson", "team": "DET", "pos": "K", "part": "right Knee", "surface": "Synthetic", "status": "Out \u2022 Week 11", "target": "knee", "hr": 66, "grf": 2015, "fatigue": 53, "recovery": 56.3, "state": "Michigan", "income": 72875}}, {"season": 2001, "total": 4265, "unique": 1487, "knee": 780, "ankle": 916, "conc": 181, "out": 709, "conc_out_pct": 33.6, "syn_pct": 49.1, "avg_grf": 1610, "player": {"row_id": 107, "name": "Andre Johnson", "team": "HOU", "pos": "WR", "part": "Hamstring", "surface": "Synthetic", "status": "Out \u2022 Week 14", "target": "knee", "hr": 40, "grf": 2023, "fatigue": 65.8, "recovery": 36.7, "state": "Texas", "income": 78476}}, {"season": 2002, "total": 4330, "unique": 1461, "knee": 846, "ankle": 920, "conc": 224, "out": 719, "conc_out_pct": 33.6, "syn_pct": 63.6, "avg_grf": 1678, "player": {"row_id": 147, "name": "Lestar Jean", "team": "HOU", "pos": "WR", "part": "Knee", "surface": "Synthetic", "status": "Out \u2022 Week 4", "target": "knee", "hr": 83, "grf": 2128, "fatigue": 29.8, "recovery": 49.5, "state": "Texas", "income": 78476}}, {"season": 2003, "total": 4395, "unique": 1447, "knee": 810, "ankle": 910, "conc": 216, "out": 698, "conc_out_pct": 33.6, "syn_pct": 50.9, "avg_grf": 1631, "player": {"row_id": 219, "name": "Chimdi Chekwa", "team": "OAK", "pos": "CB", "part": "Hamstring", "surface": "Natural", "status": "Out \u2022 Week 6", "target": "knee", "hr": 76, "grf": 2412, "fatigue": 72.5, "recovery": 31.2, "state": "California", "income": 99122}}, {"season": 2004, "total": 4460, "unique": 1479, "knee": 809, "ankle": 884, "conc": 232, "out": 732, "conc_out_pct": 33.6, "syn_pct": 43.6, "avg_grf": 1707, "player": {"row_id": 251, "name": "Larry English", "team": "SD", "pos": "LB", "part": "Foot", "surface": "Natural", "status": "Out \u2022 Week 5", "target": "ankle", "hr": 71, "grf": 1996, "fatigue": 149.9, "recovery": 29.2, "state": "California", "income": 99122}}, {"season": 2005, "total": 4525, "unique": 1459, "knee": 916, "ankle": 891, "conc": 195, "out": 706, "conc_out_pct": 33.6, "syn_pct": 45.5, "avg_grf": 1709, "player": {"row_id": 302, "name": "Greg Jennings", "team": "GB", "pos": "WR", "part": "Knee", "surface": "Natural", "status": "Out \u2022 Week 15", "target": "knee", "hr": 45, "grf": 2282, "fatigue": 68.1, "recovery": 37.5, "state": "Wisconsin", "income": 77485}}, {"season": 2006, "total": 4590, "unique": 1469, "knee": 861, "ankle": 875, "conc": 202, "out": 778, "conc_out_pct": 33.6, "syn_pct": 58.2, "avg_grf": 1612, "player": {"row_id": 348, "name": "Brad Smith", "team": "BUF", "pos": "QB", "part": "Hamstring", "surface": "Synthetic", "status": "Out \u2022 Week 17", "target": "knee", "hr": 82, "grf": 2154, "fatigue": 48.5, "recovery": 61.3, "state": "New York", "income": 85974}}, {"season": 2007, "total": 4655, "unique": 1492, "knee": 854, "ankle": 968, "conc": 216, "out": 773, "conc_out_pct": 33.6, "syn_pct": 52.7, "avg_grf": 1702, "player": {"row_id": 419, "name": "Marcus Easley", "team": "BUF", "pos": "WR", "part": "Hamstring", "surface": "Synthetic", "status": "Out \u2022 Week 16", "target": "knee", "hr": 72, "grf": 2333, "fatigue": 79.2, "recovery": 32.9, "state": "New York", "income": 85974}}, {"season": 2008, "total": 4720, "unique": 1531, "knee": 891, "ankle": 964, "conc": 202, "out": 782, "conc_out_pct": 33.6, "syn_pct": 61.8, "avg_grf": 1715, "player": {"row_id": 484, "name": "Miles Austin", "team": "DAL", "pos": "WR", "part": "Hamstring", "surface": "Synthetic", "status": "Out \u2022 Week 12", "target": "knee", "hr": 52, "grf": 2081, "fatigue": 48.5, "recovery": 59.4, "state": "Texas", "income": 78476}}, {"season": 2009, "total": 4785, "unique": 1512, "knee": 839, "ankle": 990, "conc": 233, "out": 796, "conc_out_pct": 29.9, "syn_pct": 58.2, "avg_grf": 1681, "player": {"row_id": 536, "name": "Vontae Davis", "team": "IND", "pos": "CB", "part": "Ankle", "surface": "Synthetic", "status": "Out \u2022 Week 5", "target": "ankle", "hr": 102, "grf": 2242, "fatigue": 38.3, "recovery": 77.3, "state": "Indiana", "income": 71957}}, {"season": 2010, "total": 4491, "unique": 1190, "knee": 852, "ankle": 992, "conc": 193, "out": 751, "conc_out_pct": 27.4, "syn_pct": 45.5, "avg_grf": 1642, "player": {"row_id": 570, "name": "Kawika Mitchell", "team": "BUF", "pos": "LB", "part": "Foot", "surface": "Synthetic", "status": "Out \u2022 Week 1", "target": "ankle", "hr": 52, "grf": 2355, "fatigue": 52, "recovery": 23.7, "state": "New York", "income": 85974}}, {"season": 2011, "total": 4971, "unique": 1213, "knee": 891, "ankle": 1004, "conc": 236, "out": 877, "conc_out_pct": 31.8, "syn_pct": 43.6, "avg_grf": 1678, "player": {"row_id": 615, "name": "Todd McClure", "team": "ATL", "pos": "C", "part": "Knee", "surface": "Synthetic", "status": "Out \u2022 Week 1", "target": "knee", "hr": 92, "grf": 2444, "fatigue": 23.3, "recovery": 36.7, "state": "Georgia", "income": 77353}}, {"season": 2012, "total": 5533, "unique": 1285, "knee": 1038, "ankle": 1063, "conc": 262, "out": 836, "conc_out_pct": 39.3, "syn_pct": 47.3, "avg_grf": 1664, "player": {"row_id": 687, "name": "Dre Kirkpatrick", "team": "CIN", "pos": "CB", "part": "Knee", "surface": "Synthetic", "status": "Out \u2022 Week 1", "target": "knee", "hr": 45, "grf": 1702, "fatigue": 55.6, "recovery": 41.3, "state": "Ohio", "income": 71389}}, {"season": 2013, "total": 5070, "unique": 1265, "knee": 985, "ankle": 1077, "conc": 228, "out": 785, "conc_out_pct": 27.6, "syn_pct": 54.5, "avg_grf": 1623, "player": {"row_id": 716, "name": "Rob Housler", "team": "ARI", "pos": "TE", "part": "Ankle", "surface": "Natural", "status": "Out \u2022 Week 1", "target": "ankle", "hr": 95, "grf": 2272, "fatigue": 113.1, "recovery": 31.2, "state": "Arizona", "income": 79964}}, {"season": 2014, "total": 5078, "unique": 1304, "knee": 877, "ankle": 1121, "conc": 195, "out": 913, "conc_out_pct": 30.6, "syn_pct": 49.1, "avg_grf": 1679, "player": {"row_id": 822, "name": "Danny Trevathan", "team": "DEN", "pos": "LB", "part": "Knee", "surface": "Natural", "status": "Out \u2022 Week 1", "target": "knee", "hr": 109, "grf": 2301, "fatigue": 55.7, "recovery": 52.4, "state": "Colorado", "income": 95470}}, {"season": 2015, "total": 5232, "unique": 1293, "knee": 896, "ankle": 1096, "conc": 332, "out": 979, "conc_out_pct": 43.9, "syn_pct": 56.4, "avg_grf": 1702, "player": {"row_id": 852, "name": "Richie Brockel", "team": "CAR", "pos": "TE", "part": "Shoulder", "surface": "Synthetic", "status": "Out \u2022 Week 1", "target": "head", "hr": 74, "grf": 2680, "fatigue": 17.2, "recovery": 21.2, "state": "North Carolina", "income": 72388}}, {"season": 2016, "total": 5115, "unique": 1272, "knee": 525, "ankle": 740, "conc": 236, "out": 1043, "conc_out_pct": 61.5, "syn_pct": 43.6, "avg_grf": 1671, "player": {"row_id": 933, "name": "Duane Brown", "team": "HOU", "pos": "T", "part": "Knee", "surface": "Synthetic", "status": "Out \u2022 Week 1", "target": "knee", "hr": 126, "grf": 2738, "fatigue": 126.7, "recovery": 35.8, "state": "Texas", "income": 78476}}, {"season": 2017, "total": 5104, "unique": 1329, "knee": 455, "ankle": 601, "conc": 198, "out": 897, "conc_out_pct": 64.6, "syn_pct": 56.4, "avg_grf": 1606, "player": {"row_id": 939, "name": "Brian Hill", "team": "ATL", "pos": "RB", "part": "Ankle", "surface": "Synthetic", "status": "Out \u2022 Week 1", "target": "ankle", "hr": 114, "grf": 2533, "fatigue": 74.6, "recovery": 26, "state": "Georgia", "income": 77353}}, {"season": 2018, "total": 5133, "unique": 1266, "knee": 471, "ankle": 566, "conc": 133, "out": 920, "conc_out_pct": 57.3, "syn_pct": 63.6, "avg_grf": 1584, "player": {"row_id": 991, "name": "Markus Golden", "team": "ARI", "pos": "DE", "part": "Knee", "surface": "Natural", "status": "Out \u2022 Week 1", "target": "knee", "hr": 68, "grf": 2176, "fatigue": 130, "recovery": 24.4, "state": "Arizona", "income": 79964}}, {"season": 2019, "total": 5392, "unique": 1326, "knee": 420, "ankle": 579, "conc": 187, "out": 1036, "conc_out_pct": 80.8, "syn_pct": 54.5, "avg_grf": 1663, "player": {"row_id": 1063, "name": "A.J. Green", "team": "CIN", "pos": "WR", "part": "Ankle", "surface": "Synthetic", "status": "Out \u2022 Week 1", "target": "ankle", "hr": 83, "grf": 2180, "fatigue": 94.1, "recovery": 45.4, "state": "Ohio", "income": 71389}}, {"season": 2020, "total": 5661, "unique": 1429, "knee": 378, "ankle": 503, "conc": 138, "out": 901, "conc_out_pct": 68.1, "syn_pct": 49.1, "avg_grf": 1707, "player": {"row_id": 1137, "name": "C.J. Moore", "team": "DET", "pos": "S", "part": "Hamstring", "surface": "Synthetic", "status": "Out \u2022 Week 1", "target": "knee", "hr": 118, "grf": 2574, "fatigue": 78, "recovery": 24.9, "state": "Michigan", "income": 72875}}, {"season": 2021, "total": 5587, "unique": 1441, "knee": 440, "ankle": 544, "conc": 137, "out": 888, "conc_out_pct": 65.4, "syn_pct": 38.2, "avg_grf": 1723, "player": {"row_id": 1156, "name": "Dennis Gardeck", "team": "ARI", "pos": "LB", "part": "Knee", "surface": "Natural", "status": "Out \u2022 Week 1", "target": "knee", "hr": 56, "grf": 1978, "fatigue": 59.1, "recovery": 75.7, "state": "Arizona", "income": 79964}}, {"season": 2022, "total": 5682, "unique": 1413, "knee": 437, "ankle": 601, "conc": 170, "out": 1078, "conc_out_pct": 71.8, "syn_pct": 47.3, "avg_grf": 1714, "player": {"row_id": 1211, "name": "Cody Ford", "team": "ARI", "pos": "G", "part": "Ankle", "surface": "Natural", "status": "Out \u2022 Week 1", "target": "ankle", "hr": 66, "grf": 1907, "fatigue": 35.1, "recovery": 55, "state": "Arizona", "income": 79964}}, {"season": 2023, "total": 5599, "unique": 1407, "knee": 481, "ankle": 576, "conc": 165, "out": 996, "conc_out_pct": 67.9, "syn_pct": 60.0, "avg_grf": 1645, "player": {"row_id": 1307, "name": "Elijah Campbell", "team": "MIA", "pos": "S", "part": "Knee", "surface": "Natural", "status": "Out \u2022 Week 1", "target": "knee", "hr": 90, "grf": 2399, "fatigue": 76.8, "recovery": 40.5, "state": "Florida", "income": 74568}}, {"season": 2024, "total": 6215, "unique": 1455, "knee": 531, "ankle": 592, "conc": 159, "out": 1116, "conc_out_pct": 72.1, "syn_pct": 54.5, "avg_grf": 1616, "player": {"row_id": 1344, "name": "John Stephens", "team": "DAL", "pos": "TE", "part": "Hamstring", "surface": "Synthetic", "status": "Out \u2022 Week 1", "target": "knee", "hr": 86, "grf": 2203, "fatigue": 38, "recovery": 93.1, "state": "Texas", "income": 78476}}, {"season": 2025, "total": 6068, "unique": 1449, "knee": 541, "ankle": 570, "conc": 173, "out": 1382, "conc_out_pct": 74.0, "syn_pct": 43.6, "avg_grf": 1607, "player": {"row_id": 1387, "name": "Damarri Mathis", "team": "CAR", "pos": "CB", "part": "Knee", "surface": "Synthetic", "status": "Out \u2022 Week 1", "target": "knee", "hr": 75, "grf": 2317, "fatigue": 97.4, "recovery": 30, "state": "North Carolina", "income": 72388}}, {"season": 2026, "total": 2799, "unique": 1050, "knee": 189, "ankle": 207, "conc": 49, "out": 516, "conc_out_pct": 74.0, "syn_pct": 54.5, "avg_grf": 1752, "player": {"row_id": 1439, "name": "Cameron Williams", "team": "ATL", "pos": "T", "part": "Ankle", "surface": "Synthetic", "status": "Out \u2022 Week 1", "target": "ankle", "hr": 57, "grf": 2267, "fatigue": 56.2, "recovery": 53.6, "state": "Georgia", "income": 77353}}];
+
+  let idx = 0;
+  let playing = true;
+  let speedMult = 1;
+  let phase = 0; // 0..1 collision cycle per season
+
+  const el = (id) => document.getElementById(id);
+  const canvas = el('frontTackleCanvas');
+  const ctx = canvas.getContext('2d');
+
+  function eraLabel(yr) {
+    if (yr < 2013) return "'Probable' & Pre-UNC Era";
+    if (yr < 2016) return "Sideline Neurologist & Spotter Era";
+    if (yr < 2021) return "'Probable' Removed • Stricter Gates";
+    if (yr < 2022) return "17-Game Regular Season Expansion";
+    return "Mandatory Ataxia 'No-Go' Gate";
+  }
+
+  function renderUI(d) {
+    const p = d.player;
+    el('frSeasonTitle').textContent = `${d.season} NFL Season` + (d.season === 2026 ? ' (In-Season)' : '');
+    el('frEraBadge').textContent = eraLabel(d.season);
+    el('frSurfaceTag').textContent = p.surface.includes('Synth') ? 'Synthetic Turf' : 'Natural Grass';
+    el('frForceTag').textContent = `GRF: ${Number(p.grf).toLocaleString()} N`;
+    el('frPlayerName').textContent = `${p.name} (${p.team} • ${p.pos})`;
+    el('frPlayerStatus').textContent = p.status;
+    el('frPlayerPart').textContent = p.part;
+    el('frCensusTag').textContent = `${p.state} • $${Number(p.income).toLocaleString()}`;
+
+    el('frTotalReports').textContent = d.total.toLocaleString();
+    el('frOutCount').textContent = d.out.toLocaleString();
+    el('frConcPct').textContent = `${d.conc_out_pct.toFixed(1)}%`;
+    el('frSynPct').textContent = `${d.syn_pct.toFixed(1)}%`;
+
+    el('frAnkleVal').textContent = d.ankle.toLocaleString();
+    el('frKneeVal').textContent = d.knee.toLocaleString();
+    el('frConcVal').textContent = d.conc.toLocaleString();
+    el('frAnkleBar').style.width = `${Math.min(100, (d.ankle / 1150) * 100)}%`;
+    el('frKneeBar').style.width = `${Math.min(100, (d.knee / 1150) * 100)}%`;
+    el('frConcBar').style.width = `${Math.min(100, (d.conc / 350) * 100)}%`;
+
+    el('frBioHr').textContent = `${p.hr} bpm`;
+    el('frBioFatigue').textContent = Number(p.fatigue).toFixed(1);
+    el('frBioRec').textContent = `${Number(p.recovery).toFixed(1)}%`;
+
+    el('frScrubber').value = idx;
+    el('frDeepSimLink').href = `./analysis.html?row_id=${p.row_id}`;
+    el('frDeepSimLabel').textContent = `${p.name} (${d.season})`;
+  }
+
+  function drawFieldAndCollision(d, t) {
+    const w = canvas.width, h = canvas.height;
+    const isSyn = d.player.surface.includes('Synth');
+    // Turf background
+    ctx.fillStyle = isSyn ? '#08221d' : '#0d2914';
+    ctx.fillRect(0, 0, w, h);
+
+    // Alternating turf stripes & yard lines
+    for (let i = 0; i < 7; i++) {
+      if (i % 2 === 0) {
+        ctx.fillStyle = isSyn ? 'rgba(16,185,129,0.05)' : 'rgba(74,222,128,0.06)';
+        ctx.fillRect(i * (w / 7), 0, w / 7, h);
+      }
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(i * (w / 6), 0);
+      ctx.lineTo(i * (w / 6), h);
+      ctx.stroke();
+    }
+
+    // Impact point in center
+    const ix = w * 0.52, iy = h * 0.56;
+    const impactT = 0.52;
+    const pre = Math.min(1, t / impactT);
+    const post = t > impactT ? (t - impactT) / (1 - impactT) : 0;
+
+    // Route paths
+    const ax = 36 + (ix - 44) * pre + post * 10;
+    const ay = h * 0.72 + (iy - h * 0.72) * pre - post * 4;
+    const dx = (w - 34) - ((w - 34) - (ix + 8)) * pre - post * 6;
+    const dy = h * 0.28 + (iy - h * 0.28) * pre + post * 5;
+
+    // Dashed route trails
+    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = 'rgba(56,189,248,0.55)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(36, h * 0.72); ctx.lineTo(ax, ay); ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(251,113,133,0.55)';
+    ctx.beginPath(); ctx.moveTo(w - 34, h * 0.28); ctx.lineTo(dx, dy); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Shockwave ring + GRF vector on tackle impact
+    if (t >= impactT) {
+      const r = 8 + post * 38;
+      ctx.strokeStyle = `rgba(251, 191, 36, ${Math.max(0, 0.95 - post * 0.9)})`;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(ix, iy, r, 0, Math.PI * 2); ctx.stroke();
+
+      ctx.fillStyle = `rgba(244, 63, 94, ${Math.max(0, 0.45 - post * 0.45)})`;
+      ctx.beginPath(); ctx.arc(ix, iy, 12 + post * 10, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Ball-carrier / spotlight athlete (Cyan)
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath(); ctx.arc(ax, ay, 8.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+
+    // Defender (Rose)
+    ctx.fillStyle = '#fb7185';
+    ctx.beginPath(); ctx.arc(dx, dy, 8.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+
+    // Target callout label at impact
+    if (t >= impactT && post < 0.88) {
+      ctx.fillStyle = 'rgba(2,6,23,0.86)';
+      ctx.fillRect(ix - 46, iy - 34, 92, 18);
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = 'bold 10px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`⚡ ${d.player.part.toUpperCase()}`, ix, iy - 22);
+    }
+  }
+
+  el('frPlayBtn').addEventListener('click', () => {
+    playing = !playing;
+    el('frPlayBtn').textContent = playing ? '⏸ Pause' : '▶ Play';
+  });
+
+  el('frSpeedBtn').addEventListener('click', () => {
+    speedMult = speedMult === 1 ? 2 : 1;
+    el('frSpeedBtn').textContent = `${speedMult}x`;
+  });
+
+  el('frScrubber').addEventListener('input', (e) => {
+    idx = Number(e.target.value);
+    phase = 0.54;
+    renderUI(REPLAY_DATA[idx]);
+    drawFieldAndCollision(REPLAY_DATA[idx], phase);
+  });
+
+  renderUI(REPLAY_DATA[idx]);
+  let last = performance.now();
+  function tick(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (playing) {
+      phase += dt * 0.48 * speedMult;
+      if (phase >= 1) {
+        phase = 0;
+        idx = (idx + 1) % REPLAY_DATA.length;
+        renderUI(REPLAY_DATA[idx]);
+      }
+    }
+    drawFieldAndCollision(REPLAY_DATA[idx], phase);
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
 <section id="how-the-five-tabs-connect" class="level2">
 <h2 class="anchored" data-anchor-id="how-the-five-tabs-connect">How the Five Tabs Connect</h2>
 <p>This project brings together <strong>four complementary datasets</strong> across five interactive tabs to examine NFL injuries from league-wide history down to single-play biomechanics:</p>

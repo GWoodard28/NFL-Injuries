@@ -1590,6 +1590,26 @@ window.SUMMARY_STATS = {"total_records":133760,"synthetic_pct":51.7,"avg_state_i
 
   populateDropdown();
 
+  // Deep-link support from front-page replay (?row_id=... or ?season=...)
+  (function applyUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    const reqId = Number(params.get('row_id'));
+    const found = reqId ? players.find(p => p.row_id === reqId) : null;
+    if (found) {
+      if (![...seasonSelectEl.options].some(o => o.value === String(found.season))) {
+        const opt = document.createElement('option');
+        opt.value = String(found.season);
+        opt.textContent = `${found.season} Season`;
+        seasonSelectEl.appendChild(opt);
+      }
+      seasonSelectEl.value = String(found.season);
+      regionSelectEl.value = 'All';
+      populateDropdown();
+      selectEl.value = String(found.row_id);
+      selectPlayerRecord(found);
+    }
+  })();
+
   // Main Animation Loop
   let lastFrame = performance.now();
   let pulseClock = 0;
